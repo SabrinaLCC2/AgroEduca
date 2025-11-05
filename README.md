@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AgroEduca - Protótipo com Clima e Upload
 
 Este protótipo adiciona integração com OpenWeatherMap e upload de mídia para tutoriais.
@@ -37,3 +38,6 @@ Este protótipo adiciona integração com OpenWeatherMap e upload de mídia para
 - Proteja a rota /init-db em produção.
 - Valide tipos de arquivo mais estritamente se publicar em produção.
 - Para produção, utilize um servidor WSGI (gunicorn) e banco mais robusto.
+=======
+# AgroEduca
+>>>>>>> d7e86ec6962e83968a0831be87de745464ee9b0c
