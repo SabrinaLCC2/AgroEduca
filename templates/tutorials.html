@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tutoriais</h2>
+<p><a href="{{ url_for('upload_tutorial') }}">Enviar novo tutorial (usuários logados)</a></p>
+{% if tutorials %}
+  <ul>
+  {% for t in tutorials %}
+    <li><strong>{{ t['title'] }}</strong> - {{ t['description'] }} {% if t['filename'] %}- <a href='{{ url_for('uploaded_file', filename=t['filename']) }}' target='_blank'>Abrir arquivo</a>{% endif %}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>Nenhum tutorial disponível.</p>
+{% endif %}
+{% endblock %}

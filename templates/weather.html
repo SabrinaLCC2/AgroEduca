@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Previsão do tempo: {{ data.location }}</h2>
+<ul>
+{% for d in data.forecast_next_days %}
+    <li>{{ d.day }} — {{ d.desc }}</li>
+{% endfor %}
+</ul>
+{% if data.get('temperature') %}<p>Temperatura atual: {{ data.temperature }} °C</p>{% endif %}
+<p>Observação: para dados reais, configure a variável de ambiente <code>OPENWEATHER_API_KEY</code> com sua chave.</p>
+{% endblock %}

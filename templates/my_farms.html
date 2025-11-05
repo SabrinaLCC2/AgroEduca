@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Minhas Propriedades</h2>
+{% if farms %}
+  <ul>
+  {% for f in farms %}
+    <li><a href="{{ url_for('profile', farmer_id=f['id']) }}"><strong>{{ f['name'] }}</strong></a> — {{ f['location'] }} — {{ f['size'] }}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>Nenhuma propriedade cadastrada.</p>
+{% endif %}
+{% endblock %}

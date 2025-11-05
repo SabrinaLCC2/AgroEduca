@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Bem-vindo, {{ session.get('username') }}. Use o menu para gerenciar suas propriedades e acessar ferramentas.</p>
+<ul>
+  <li><a href="{{ url_for('farmer_register') }}">Cadastrar nova propriedade</a></li>
+  <li><a href="{{ url_for('my_farms') }}">Ver minhas propriedades</a></li>
+  <li><a href="{{ url_for('irrigation') }}">Simulador de irrigação</a></li>
+</ul>
+{% endblock %}

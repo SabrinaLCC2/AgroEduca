@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Máquinas</h2>
+<ul>
+{% for m in machines %}
+    <li><strong>{{ m['name'] }}</strong> - {{ m['description'] }} - R$ {{ m['price'] }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AgroEduca</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1><a href="{{ url_for('index') }}">AgroEduca</a></h1>
+            <nav>
+                <a href="{{ url_for('index') }}">Início</a> |
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+                    <a href="{{ url_for('my_farms') }}">Minhas Propriedades</a> |
+                    <a href="{{ url_for('tutorials') }}">Tutoriais</a> |
+                    <a href="{{ url_for('logout') }}">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Entrar</a> |
+                    <a href="{{ url_for('register') }}">Registrar</a> |
+                    <a href="{{ url_for('tutorials') }}">Tutoriais</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="flashes">
+              {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">AgroEduca - Protótipo (com clima e upload)</footer>
+</body>
+</html>

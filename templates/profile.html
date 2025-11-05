@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Propriedade: {{ farmer['name'] }}</h2>
+<p><strong>Localização:</strong> {{ farmer['location'] }} | <strong>Solo:</strong> {{ farmer['soil'] }} | <strong>Clima:</strong> {{ farmer['climate'] }}</p>
+<h3>Máquinas recomendadas</h3>
+<ul>
+{% for m in machines %}
+    <li><strong>{{ m['name'] }}</strong> - {{ m['description'] }} - R$ {{ m['price'] }}</li>
+{% else %}
+    <li>Nenhuma recomendação disponível.</li>
+{% endfor %}
+</ul>
+<h3>Sementes recomendadas</h3>
+<ul>
+{% for s in seeds %}
+    <li><strong>{{ s['name'] }}</strong> - Ciclo: {{ s['cycle'] }} - Resistência: {{ s['resistance'] }} - Fornecedor: {{ s['supplier'] }}</li>
+{% else %}
+    <li>Nenhuma recomendação disponível.</li>
+{% endfor %}
+</ul>
+<p><a href="{{ url_for('weather', location=farmer['location']) }}">Ver previsão do tempo (integração)</a></p>
+{% endblock %}

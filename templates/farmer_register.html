@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cadastrar Propriedade</h2>
+<form method="post">
+    <label>Nome da Propriedade<br><input name="name" required></label><br>
+    <label>Localização (cidade/UF)<br><input name="location" required></label><br>
+    <label>Tipo de Solo<br>
+        <select name="soil">
+            <option>Arenoso</option>
+            <option>Argiloso</option>
+            <option>Misto</option>
+        </select>
+    </label><br>
+    <label>Clima<br>
+        <select name="climate">
+            <option>Semiárido</option>
+            <option>Tropical úmido</option>
+            <option>Outro</option>
+        </select>
+    </label><br>
+    <label>Cultura Principal<br><input name="crop" required></label><br>
+    <label>Tamanho da Propriedade<br>
+        <select name="size">
+            <option>Pequena</option>
+            <option>Média</option>
+            <option>Grande</option>
+        </select>
+    </label><br><br>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#eef6ef; color:#222; }
+.header { background:#2e8b57; color:white; padding:10px 20px; }
+.header-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+.header h1 { margin:0; font-size:20px; }
+.header h1 a {color: white;text-decoration: none;font-weight:bold;}
+.header nav { font-size:14px; }
+.header nav a {color: white; text-decoration:none; margin-left: 15px; font: weigtht 500px; transition: color 0.3s ease;}
+.header nav a:hover{color: #d4f5d4;}
+.container { padding:20px; max-width:900px; margin:20px auto; background:white; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+.footer { text-align:center; padding:10px; color:#666; font-size:13px; }
+.flashes { list-style:none; padding:0; color:green; }
+form input, form select { width:100%; padding:8px; margin:8px 0; box-sizing:border-box; border:1px solid #ccc; border-radius:4px; }
+button { background:#2e8b57; color:white; padding:10px 14px; border:none; border-radius:6px; cursor:pointer; }
+.cards { display:flex; gap:12px; }
+.card { flex:1; padding:12px; background:#fafafa; border-radius:6px; border:1px solid #e6e6e6; }
+a { color:#2e8b57; text-decoration:none; }

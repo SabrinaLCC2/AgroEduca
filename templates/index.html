@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+ {% block content %}
+    <h2>Sejam bem-vindos ao AgroEduca, onde conhecimento e inovação se encontram
+    para transformar o campo!
+    </h2>
+    <p>AgroEduca agora tem integração com previsão do tempo (OpenWeatherMap) e upload de mídia para tutoriais.</p>
+
+    <!-- Formulário para previsão do tempo -->
+    <form action="{{ url_for('weather_form') }}" method="post" style="margin-bottom: 20px;">
+    <input type="text" name="city" placeholder="Digite a cidade" required>
+    <button type="submit">Ver previsão</button>
+    </form>
+
+    <section class="cards">
+    <a href="{{ url_for('dashboard') }}" class="card">
+        <h3>Recomendações</h3>
+        <p>Receba recomendações personalizadas para sua propriedade.</p>
+    </a>
+    <a href="{{ url_for('irrigation') }}" class="card">
+        <h3>Irrigação</h3>
+        <p>Simule consumo de água e aprenda métodos eficientes.</p>
+    </a>
+    <a href="{{ url_for('tutorials') }}" class="card">
+        <h3>Tutoriais</h3>
+        <p>Envie e acesse vídeos, áudios e imagens didáticas.</p>
+    </a>
+    </section>
+
+    <style>
+        .cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .card {
+        background: #f5f5f5;
+        padding: 15px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #333;
+        width: 250px;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        transition: background 0.3s;
+    }
+    .card:hover {
+    background: #e0ffe0;
+    }
+    button {
+        background-color: #28a745;
+        color: white;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #218838;
+    }
+    </style>
+{% endblock %}
+

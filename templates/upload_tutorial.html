@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Enviar Tutorial</h2>
+<form method="post" enctype="multipart/form-data">
+    <label>Título<br><input name="title" required></label><br>
+    <label>Descrição<br><input name="description"></label><br>
+    <label>Arquivo (imagem, áudio, vídeo)<br><input type="file" name="file" required></label><br><br>
+    <button type="submit">Enviar</button>
+</form>
+{% endblock %}

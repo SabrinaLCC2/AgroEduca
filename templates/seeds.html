@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sementes</h2>
+<ul>
+{% for s in seeds %}
+    <li><strong>{{ s['name'] }}</strong> - Ciclo: {{ s['cycle'] }} - Resistência: {{ s['resistance'] }} - Fornecedor: {{ s['supplier'] }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
